@@ -396,6 +396,7 @@ shearwater_predator_parser_cache (shearwater_predator_parser_t *parser)
 
 		// Log version
 		logversion = data[127];
+		DEBUG (abstract->context, "Version: %u", logversion);
 	}
 
 	// Default dive mode.
@@ -565,6 +566,7 @@ shearwater_predator_parser_cache (shearwater_predator_parser_t *parser)
 			} else if (type == LOG_RECORD_OPENING_4) {
 				// Log version
 				logversion = data[offset + 16];
+				DEBUG (abstract->context, "Version: %u", logversion);
 
 				// Air integration mode
 				if (logversion >= 7) {
@@ -657,6 +659,11 @@ shearwater_predator_parser_cache (shearwater_predator_parser_t *parser)
 			return DC_STATUS_DATAFORMAT;
 		}
 	}
+
+	// Firmware version.
+	unsigned int firmware = bcd2dec (data[parser->opening[0] + 19]);
+	DEBUG (abstract->context, "Device: firmware=%u",
+		firmware);
 
 	// Get the correct model number.
 	if (parser->final != UNDEFINED) {
